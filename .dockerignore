@@ -1,0 +1,77 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+!RUNPOD_DEPLOYMENT.md
+
+# Assets (except test images)
+assets/
+!assets/test_image.jpg
+
+# Notebooks
+*.ipynb
+examples/
+
+# ComfyUI
+comfyui/
+
+# Tests
+test.py
+benchmark/
+
+# Large files (models should be downloaded at runtime or included selectively)
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# WebUI (not needed in container)
+webui/

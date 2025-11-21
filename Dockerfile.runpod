@@ -1,0 +1,43 @@
+# RunPod Dockerfile for Kandinsky 5.0 Image-to-Video Model
+FROM pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    wget \
+    curl \
+    ffmpeg \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    ninja-build \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install RunPod SDK
+RUN pip install --no-cache-dir runpod
+
+# Copy application code
+COPY . /app/
+
+# Create weights directory
+RUN mkdir -p /app/weights
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV CUDA_VISIBLE_DEVICES=0
+ENV CONFIG_PATH=/app/configs/k5_lite_i2v_5s_sft_sd.yaml
+
+# Expose port for local testing (optional)
+EXPOSE 8000
+
+# Run the handler
+CMD ["python", "-u", "runpod_handler.py"]
